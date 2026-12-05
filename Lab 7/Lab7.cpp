@@ -3,6 +3,11 @@
 #include <cstdlib>  
 #include <cstring>
 #include "Header.h"
+#include <iostream>
+#include <iomanip> 
+#include <cstdlib>  
+#include <cstring>
+#include "Header.h"
 
 using namespace std;
 
@@ -16,14 +21,14 @@ int enterNumber(const char* ms)
 
 void ROUTE::enter(const char* ms)
 {
-	cout << "\nÂâåä³òü " << ms << ":\n";
-	cout << "\tïóíêò â³äïðàâëåííÿ: "; cin.getline(Start, size_s);
-	cout << "\tïóíêò ïðèçíà÷åííÿ: "; cin.getline(End, size_s);
+	cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ " << ms << ":\n";
+	cout << "\tï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: "; cin.getline(Start, size_s);
+	cout << "\tï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: "; cin.getline(End, size_s);
 	do
 	{
-		Number = enterNumber("\tíîìåð ìàðøðóòó");
+		Number = enterNumber("\tï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 		if (Number <= 0)
-			cout << "\nÍîìåð ìàðøðóòó ìàº áóòè äîäàòíèì!\n\n";
+			cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½!\n\n";
 	} while (Number <= 0);
 }
 
@@ -36,19 +41,19 @@ void ROUTE::print()
 
 void enterArrayRoute(ROUTE* a, int n, const char* ms)
 {
-	cout << "\nÂâåä³òü " << ms << " :\n\n";
+	cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ " << ms << " :\n\n";
 	for (int i = 0; i < n; i++)
 	{
-		a[i].enter("³íôîðìàö³þ ïðî ìàðøðóò");
+		a[i].enter("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 	}
 }
 
 void printArrayRoute(ROUTE* a, int n, const char* ms)
 {
 	cout << "\n" << ms << " :\n";
-	cout << left << setw(8) << "Íîìåð"
-		<< setw(size_s) << "Â³äïðàâëåííÿ"
-		<< setw(size_s) << "Ïðèçíà÷åííÿ" << endl;
+	cout << left << setw(8) << "ï¿½ï¿½ï¿½ï¿½ï¿½"
+		<< setw(size_s) << "Â³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
+		<< setw(size_s) << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" << endl;
 	for (int i = 0; i < n; i++)
 	{
 		a[i].print();
@@ -73,7 +78,7 @@ void sortArrayRoute(ROUTE* a, int n)
 
 void searchByNumber(ROUTE* a, int n)
 {
-	int num = enterNumber("íîìåð ìàðøðóòó äëÿ ïîøóêó");
+	int num = enterNumber("ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
 	bool found = false; 
 	for (int i = 0; i < n; i++)
 	{
@@ -81,54 +86,182 @@ void searchByNumber(ROUTE* a, int n)
 		{
 			if (!found)
 			{
-				cout << "\nÇíàéäåíî ìàðøðóò:\n";
-				cout << left << setw(8) << "Íîìåð"
-					<< setw(size_s) << "Â³äïðàâëåííÿ"
-					<< setw(size_s) << "Ïðèçíà÷åííÿ" << endl;
+				cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:\n";
+				cout << left << setw(8) << "ï¿½ï¿½ï¿½ï¿½ï¿½"
+					<< setw(size_s) << "Â³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
+					<< setw(size_s) << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" << endl;
 				found = true;
 			}
 			a[i].print();
 		}
 	}
 	if (!found)
-		cout << "\nÌàðøðóòó ç íîìåðîì " << num << " íåìàº!\n";
+		cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ " << num << " ï¿½ï¿½ï¿½ï¿½!\n";
 }
 
 void searchByPoint(ROUTE* a, int n)
 {
 	char point[size_s];
-	cout << "\nÂâåä³òü íàçâó ïóíêòó: ";
+	cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½: ";
 	cin.getline(point, size_s);
 	bool found = false; 
 	for (int i = 0; i < n; i++)
 	{
-		//ïîð³âíþºìî ââåäåíó íàçâó ç ïóíêòîì â³äïðàâëåííÿ ³ ïðèçíà÷åííÿ
+		//ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
 		if (strcmp(a[i].Start, point) == 0 || strcmp(a[i].End, point) == 0)
 		{
 			if (!found)
 			{
-				cout << "\nÇíàéäåí³ ìàðøðóòè:\n";
-				cout << left << setw(8) << "Íîìåð"
-					<< setw(size_s) << "Â³äïðàâëåííÿ"
-					<< setw(size_s) << "Ïðèçíà÷åííÿ" << endl;
+				cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:\n";
+				cout << left << setw(8) << "ï¿½ï¿½ï¿½ï¿½ï¿½"
+					<< setw(size_s) << "Â³ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½"
+					<< setw(size_s) << "ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½" << endl;
 				found = true;
 			}
 			a[i].print();
 		}
 	}
 	if (!found)
-		cout << "\nÌàðøðóò³â, ùî ïî÷èíàþòüñÿ àáî çàê³í÷óþòüñÿ â ïóíêò³ \""
-		<< point << "\", íåìàº!\n";
+		cout << "\nï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½, ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ \""
+		<< point << "\", ï¿½ï¿½ï¿½ï¿½!\n";
 }
 
 int menu()
 {
 	int choice;
-	cout << "\n\t_ÌÅÍÞ_\n"
-		<< choice_Quit << " - ÂÈÕ²Ä\n"
-		<< choice_Print << " - íàäðóêóâàòè ìàñèâ\n"
-		<< choice_SearchByNumber << " - çíàéòè ìàðøðóò çà íîìåðîì\n"
-		<< choice_SearchByPoint << " - çíàéòè ìàðøðóòè çà ïóíêòîì â³äïðàâëåííÿ/ïðèçíà÷åííÿ\n";
-	choice = enterNumber("Âàø âèá³ð");
+	cout << "\n\t_ï¿½ï¿½ï¿½ï¿½_\n"
+		<< choice_Quit << " - ï¿½ï¿½Õ²ï¿½\n"
+		<< choice_Print << " - ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½\n"
+		<< choice_SearchByNumber << " - ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½\n"
+		<< choice_SearchByPoint << " - ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½\n";
+	choice = enterNumber("ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
+	return choice;
+}
+using namespace std;
+
+int enterNumber(const char* ms)
+{
+	cout << ms << ": ";
+	char rez[size_s];
+	cin.getline(rez, size_s);
+	return atoi(rez);
+}
+
+void ROUTE::enter(const char* ms)
+{
+	cout << "\nÃ‚Ã¢Ã¥Ã¤Â³Ã²Ã¼ " << ms << ":\n";
+	cout << "\tÃ¯Ã³Ã­ÃªÃ² Ã¢Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿: "; cin.getline(Start, size_s);
+	cout << "\tÃ¯Ã³Ã­ÃªÃ² Ã¯Ã°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿: "; cin.getline(End, size_s);
+	do
+	{
+		Number = enterNumber("\tÃ­Ã®Ã¬Ã¥Ã° Ã¬Ã Ã°Ã¸Ã°Ã³Ã²Ã³");
+		if (Number <= 0)
+			cout << "\nÃÃ®Ã¬Ã¥Ã° Ã¬Ã Ã°Ã¸Ã°Ã³Ã²Ã³ Ã¬Ã Âº Ã¡Ã³Ã²Ã¨ Ã¤Ã®Ã¤Ã Ã²Ã­Ã¨Ã¬!\n\n";
+	} while (Number <= 0);
+}
+
+void ROUTE::print()
+{
+	cout << left << setw(8) << Number
+		<< setw(size_s) << Start
+		<< setw(size_s) << End << endl;
+}
+
+void enterArrayRoute(ROUTE* a, int n, const char* ms)
+{
+	cout << "\nÃ‚Ã¢Ã¥Ã¤Â³Ã²Ã¼ " << ms << " :\n\n";
+	for (int i = 0; i < n; i++)
+	{
+		a[i].enter("Â³Ã­Ã´Ã®Ã°Ã¬Ã Ã¶Â³Ã¾ Ã¯Ã°Ã® Ã¬Ã Ã°Ã¸Ã°Ã³Ã²");
+	}
+}
+
+void printArrayRoute(ROUTE* a, int n, const char* ms)
+{
+	cout << "\n" << ms << " :\n";
+	cout << left << setw(8) << "ÃÃ®Ã¬Ã¥Ã°"
+		<< setw(size_s) << "Ã‚Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿"
+		<< setw(size_s) << "ÃÃ°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿" << endl;
+	for (int i = 0; i < n; i++)
+	{
+		a[i].print();
+	}
+}
+
+void sortArrayRoute(ROUTE* a, int n)
+{
+	for (int i = 0; i < n - 1; i++)
+	{
+		for (int j = 0; j < n - 1 - i; j++)
+		{
+			if (a[j].Number > a[j + 1].Number)
+			{
+				ROUTE tmp = a[j];
+				a[j] = a[j + 1];
+				a[j + 1] = tmp;
+			}
+		}
+	}
+}
+
+void searchByNumber(ROUTE* a, int n)
+{
+	int num = enterNumber("Ã­Ã®Ã¬Ã¥Ã° Ã¬Ã Ã°Ã¸Ã°Ã³Ã²Ã³ Ã¤Ã«Ã¿ Ã¯Ã®Ã¸Ã³ÃªÃ³");
+	bool found = false; 
+	for (int i = 0; i < n; i++)
+	{
+		if (a[i].Number == num)
+		{
+			if (!found)
+			{
+				cout << "\nÃ‡Ã­Ã Ã©Ã¤Ã¥Ã­Ã® Ã¬Ã Ã°Ã¸Ã°Ã³Ã²:\n";
+				cout << left << setw(8) << "ÃÃ®Ã¬Ã¥Ã°"
+					<< setw(size_s) << "Ã‚Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿"
+					<< setw(size_s) << "ÃÃ°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿" << endl;
+				found = true;
+			}
+			a[i].print();
+		}
+	}
+	if (!found)
+		cout << "\nÃŒÃ Ã°Ã¸Ã°Ã³Ã²Ã³ Ã§ Ã­Ã®Ã¬Ã¥Ã°Ã®Ã¬ " << num << " Ã­Ã¥Ã¬Ã Âº!\n";
+}
+
+void searchByPoint(ROUTE* a, int n)
+{
+	char point[size_s];
+	cout << "\nÃ‚Ã¢Ã¥Ã¤Â³Ã²Ã¼ Ã­Ã Ã§Ã¢Ã³ Ã¯Ã³Ã­ÃªÃ²Ã³: ";
+	cin.getline(point, size_s);
+	bool found = false; 
+	for (int i = 0; i < n; i++)
+	{
+		//Ã¯Ã®Ã°Â³Ã¢Ã­Ã¾ÂºÃ¬Ã® Ã¢Ã¢Ã¥Ã¤Ã¥Ã­Ã³ Ã­Ã Ã§Ã¢Ã³ Ã§ Ã¯Ã³Ã­ÃªÃ²Ã®Ã¬ Ã¢Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿ Â³ Ã¯Ã°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿
+		if (strcmp(a[i].Start, point) == 0 || strcmp(a[i].End, point) == 0)
+		{
+			if (!found)
+			{
+				cout << "\nÃ‡Ã­Ã Ã©Ã¤Ã¥Ã­Â³ Ã¬Ã Ã°Ã¸Ã°Ã³Ã²Ã¨:\n";
+				cout << left << setw(8) << "ÃÃ®Ã¬Ã¥Ã°"
+					<< setw(size_s) << "Ã‚Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿"
+					<< setw(size_s) << "ÃÃ°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿" << endl;
+				found = true;
+			}
+			a[i].print();
+		}
+	}
+	if (!found)
+		cout << "\nÃŒÃ Ã°Ã¸Ã°Ã³Ã²Â³Ã¢, Ã¹Ã® Ã¯Ã®Ã·Ã¨Ã­Ã Ã¾Ã²Ã¼Ã±Ã¿ Ã Ã¡Ã® Ã§Ã ÃªÂ³Ã­Ã·Ã³Ã¾Ã²Ã¼Ã±Ã¿ Ã¢ Ã¯Ã³Ã­ÃªÃ²Â³ \""
+		<< point << "\", Ã­Ã¥Ã¬Ã Âº!\n";
+}
+
+int menu()
+{
+	int choice;
+	cout << "\n\t_ÃŒÃ…ÃÃž_\n"
+		<< choice_Quit << " - Ã‚ÃˆÃ•Â²Ã„\n"
+		<< choice_Print << " - Ã­Ã Ã¤Ã°Ã³ÃªÃ³Ã¢Ã Ã²Ã¨ Ã¬Ã Ã±Ã¨Ã¢\n"
+		<< choice_SearchByNumber << " - Ã§Ã­Ã Ã©Ã²Ã¨ Ã¬Ã Ã°Ã¸Ã°Ã³Ã² Ã§Ã  Ã­Ã®Ã¬Ã¥Ã°Ã®Ã¬\n"
+		<< choice_SearchByPoint << " - Ã§Ã­Ã Ã©Ã²Ã¨ Ã¬Ã Ã°Ã¸Ã°Ã³Ã²Ã¨ Ã§Ã  Ã¯Ã³Ã­ÃªÃ²Ã®Ã¬ Ã¢Â³Ã¤Ã¯Ã°Ã Ã¢Ã«Ã¥Ã­Ã­Ã¿/Ã¯Ã°Ã¨Ã§Ã­Ã Ã·Ã¥Ã­Ã­Ã¿\n";
+	choice = enterNumber("Ã‚Ã Ã¸ Ã¢Ã¨Ã¡Â³Ã°");
 	return choice;
 }
