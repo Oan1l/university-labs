@@ -12,22 +12,22 @@ int main()
 	int num, choice;
 	do
 	{
-		num = enterNumber("Кількість маршрутів");
+		num = enterNumber("РљС–Р»СЊРєС–СЃС‚СЊ РјР°СЂС€СЂСѓС‚С–РІ");
 	} while (num <= 0);
 
 	ROUTE* list = new ROUTE[num];
 
-	enterArrayRoute(list, num, "маршрути");
-	//записи за зростанням номера маршруту
+	enterArrayRoute(list, num, "РјР°СЂС€СЂСѓС‚Рё");
+	//Р·Р°РїРёСЃРё Р·Р° Р·СЂРѕСЃС‚Р°РЅРЅСЏРј РЅРѕРјРµСЂР° РјР°СЂС€СЂСѓС‚Сѓ
 	sortArrayRoute(list, num);
-	printArrayRoute(list, num, "\nМаршрути, впорядковані за номером");
+	printArrayRoute(list, num, "\nРњР°СЂС€СЂСѓС‚Рё, РІРїРѕСЂСЏРґРєРѕРІР°РЅС– Р·Р° РЅРѕРјРµСЂРѕРј");
 
 	while ((choice = menu()) != choice_Quit)
 	{
 		switch (choice)
 		{
 		case choice_Print:
-			printArrayRoute(list, num, "\n\tСписок маршрутів"); break;
+			printArrayRoute(list, num, "\n\tРЎРїРёСЃРѕРє РјР°СЂС€СЂСѓС‚С–РІ"); break;
 		case choice_SearchByNumber:
 			searchByNumber(list, num); break;
 		case choice_SearchByPoint:
@@ -35,13 +35,13 @@ int main()
 		case choice_Quit:
 			break;
 		default:
-			cout << "\nНевірний вибір!\n"; break;
+			cout << "\nРќРµРІС–СЂРЅРёР№ РІРёР±С–СЂ!\n"; break;
 		};
 	};
 
 	delete[] list;
 
-	cout << "\nКінець програми.\n";
+	cout << "\nРљС–РЅРµС†СЊ РїСЂРѕРіСЂР°РјРё.\n";
 
 	return 0;
 }
